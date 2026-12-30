@@ -14,16 +14,16 @@
  * }
  */
 class Solution {
-    public int height(TreeNode root, int[] max){
+    int max = 0; //max is declared outside so all the methods inside the solution can access it
+    public int height(TreeNode root ){
         if (root == null) return 0;
-        int h_left = height(root.left , max);
-        int h_right = height(root.right, max);
-        max[0] = Math.max (max[0], h_left + h_right);
+        int h_left = height(root.left);
+        int h_right = height(root.right);
+        max = Math.max (max, h_left + h_right);
         return 1 + Math.max (h_left, h_right);
     }
     public int diameterOfBinaryTree(TreeNode root) {
-        int[] diameter = new int[1];
-        int h = height (root, diameter);
-        return diameter[0];
+        int h = height (root);
+        return max;
     }
 }
