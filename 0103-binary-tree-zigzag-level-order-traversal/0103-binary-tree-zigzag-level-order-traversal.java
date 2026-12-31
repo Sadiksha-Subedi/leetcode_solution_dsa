@@ -13,45 +13,30 @@
  *     }
  * }
  */
-
- //it is easier to use a for loop inside for this question 
- 
 class Solution {
-    public List<List<Integer>> zigzagLevelOrder(TreeNode root) { 
-        List <List <Integer>> res = new ArrayList <>();
-        Queue <TreeNode> q = new ArrayDeque <>();
+    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+        List <List<Integer>> res = new ArrayList <>();
+        Queue <TreeNode> q  = new ArrayDeque<>();
         if (root == null) return res;
-        q.add(root);                      
-        int leftToRight = 1;                           
+        q.add(root);
+        boolean leftToRight = true;
 
         while (!q.isEmpty()){
             int levelSize = q.size();
             Integer [] arr = new Integer [levelSize];
-            int last = levelSize-1;
-            int first = 0;
-        
-
-        while (levelSize != 0){
-            TreeNode temp = q.peek();
-            if (temp.left != null ) q.add(temp.left);
-            if (temp.right != null ) q.add(temp.right);
-            q.poll();
-
-            if (leftToRight == 1 ){
-                arr[first] = temp.val;
-                first ++;
-            }
-            else {
-                arr[last] = temp.val;
-                last--;
-            }
-            levelSize--;
             
+            for (int i = 0; i < levelSize; i++){
+                TreeNode temp = q.poll();
+                if (temp.left != null) q.add(temp.left);
+                if (temp.right != null ) q.add(temp.right);
+
+                int index = leftToRight ? i : levelSize-1-i;
+                arr[index] = temp.val;
+            }
+
+            res.add(Arrays.asList(arr));
+            leftToRight =! leftToRight;
         }
-        res.add(Arrays.asList(arr));
-        leftToRight = 1 - leftToRight;
-        }
-    return res;
-        
+        return res;
     }
 }
