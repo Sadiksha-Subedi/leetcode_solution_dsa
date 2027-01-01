@@ -14,20 +14,7 @@
  * }
  */
 class Solution {
-    boolean flag = false;
-    public void traversal (TreeNode root, TreeNode subRoot){
-        if (root == null) return ;
-        if (flag == true) return ;
-
-        if (root.val == subRoot.val)  //subroot and root have 1 or more nodes
-        flag = check(root, subRoot);
-
-        traversal (root.left, subRoot);
-        traversal (root.right, subRoot);
-        return ;
-
-    }
-
+    
 
     public boolean check(TreeNode p, TreeNode q){
 
@@ -39,8 +26,10 @@ class Solution {
     }
 
     public boolean isSubtree(TreeNode root, TreeNode subRoot) {
-        traversal(root, subRoot);
-        return flag;
+        if (root == null) return false;
+        if (root.val == subRoot.val && check(root, subRoot)) return true;
+        return isSubtree( root.left,  subRoot) ||
+        isSubtree( root.right,  subRoot);
        
     }
 }
